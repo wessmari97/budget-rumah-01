@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Rumah — Perencana Anggaran Keluarga di Tengah Harga Naik</title>
+<meta name="description" content="Perencana anggaran rumah tangga dalam Rupiah: pantau pemasukan, atur anggaran per kategori, catat transaksi, dan kejar tujuan tabungan — termasuk Dana Haji — saat harga-harga naik.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="brand-mark">Rp</div>
+      <div>
+        <h1>Budget Rumah</h1>
+        <p class="tagline">Bertahan di tengah harga naik — anggaran keluarga yang benar-benar jalan</p>
+      </div>
+    </div>
+    <label class="month-picker">Bulan
+      <select id="month-select" aria-label="Pilih bulan"></select>
+    </label>
+  </div>
+  <nav class="wrap tabs" aria-label="Bagian situs">
+    <button class="tab active" data-view="beranda">Beranda</button>
+    <button class="tab" data-view="perencana">Perencana</button>
+    <button class="tab" data-view="transaksi">Transaksi</button>
+    <button class="tab" data-view="tujuan">Tujuan &amp; Tips</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="view-beranda" class="view">
+    <h2 class="view-title">Ringkasan <span id="month-title">November 2026</span></h2>
+    <div id="alert"></div>
+    <div id="stats" class="stats"></div>
+    <div class="charts">
+      <div class="card chart-card">
+        <h3>Pengeluaran per kategori</h3>
+        <canvas id="donut" width="360" height="300" aria-label="Diagram lingkaran pengeluaran per kategori"></canvas>
+        <ul id="donut-legend" class="legend"></ul>
+      </div>
+      <div class="card chart-card">
+        <h3>Pemasukan vs pengeluaran</h3>
+        <p class="card-sub">Tiga bulan terakhir — pemasukan stabil, pengeluaran naik turun mengikuti harga.</p>
+        <canvas id="trend" width="560" height="300" aria-label="Grafik batang pemasukan dan pengeluaran tiga bulan terakhir"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Transaksi terbaru</h3>
+      <div id="recent"></div>
+      <p class="card-link"><a href="#transaksi">Lihat semua transaksi &rarr;</a></p>
+    </div>
+  </section>
+
+  <section id="view-perencana" class="view" hidden>
+    <h2 class="view-title">Perencana Anggaran</h2>
+    <p class="view-intro">Setiap rupiah punya tugas. Atur anggaran tiap kategori, lalu tekan <strong>Simpan rencana anggaran</strong>. Batang yang memerah berarti kategorinya sudah lewat batas.</p>
+    <div id="planner"></div>
+  </section>
+
+  <section id="view-transaksi" class="view" hidden>
+    <h2 class="view-title">Transaksi</h2>
+    <p class="view-intro">Catat setiap rupiah yang masuk dan keluar. Semua tersimpan di perangkat ini, jadi bisa dibuka lagi kapan saja tanpa internet.</p>
+    <div id="tx-form-wrap"></div>
+    <div class="card">
+      <div id="tx-filters"></div>
+      <p class="tx-summary" id="tx-summary"></p>
+      <div id="tx-list-wrap"></div>
+    </div>
+  </section>
+
+  <section id="view-tujuan" class="view" hidden>
+    <h2 class="view-title">Tujuan Tabungan</h2>
+    <p class="view-intro">Sedikit demi sedikit, lama-lama jadi bukit. Tambah dana ke tujuan mana pun kapan saja — progresnya tersimpan.</p>
+    <div id="goals" class="goals"></div>
+    <div class="card form-card">
+      <h3>Tambah tujuan baru</h3>
+      <form id="goal-form">
+        <div class="goal-form-row">
+          <label>Nama tujuan
+            <input type="text" id="goal-name" maxlength="60" placeholder="mis. Motor baru" required>
+          </label>
+          <label>Target (Rp)
+            <input type="number" id="goal-target" min="1000" placeholder="mis. 15000000" required inputmode="numeric">
+          </label>
+          <label>Sudah terkumpul (Rp)
+            <input type="number" id="goal-saved" min="0" value="0" inputmode="numeric">
+          </label>
+          <button class="btn primary" type="submit">Tambah tujuan</button>
+        </div>
+        <span class="save-note" id="goal-note-msg"></span>
+      </form>
+    </div>
+    <h2 class="view-title tips-title">Hemat Saat Harga Naik</h2>
+    <p class="view-intro">Delapan kebiasaan kecil yang terasa di akhir bulan — disusun dari cara keluarga Indonesia bertahan saat harga bahan pokok naik.</p>
+    <div id="tips" class="tips"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Budget Rumah — data contoh sebuah keluarga Indonesia berpenghasilan Rp7.500.000 per bulan, November 2026. Semua data tersimpan di perangkat ini (localStorage) dan tidak dikirim ke mana pun.</p>
+    <button class="btn" id="reset-data" data-action="reset-data">Kembalikan ke data contoh</button>
+  </div>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
